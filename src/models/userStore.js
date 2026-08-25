@@ -1,23 +1,23 @@
-const users = [];
+import User from "./User.js";
 
 export function getUsers() {
 
-    return users;
+    return User.find();
 
 }
 
 export function addUser(user) {
 
-    users.push(user);
+    return User.create(user);
 
 }
 
 export function findUserByEmail(email) {
 
-    return users.find(
+    return User.findOne({
 
-        user => user.email === email
+        email: email.toLowerCase().trim()
 
-    );
+    });
 
 }

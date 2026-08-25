@@ -3,12 +3,11 @@ import {
     getSharedRecordings
 } from "../models/shareModel.js";
 
-
 // ========================================
 // SHARE RECORDING
 // ========================================
 
-export function shareRecording(
+export async function shareRecording(
     req,
     res
 ) {
@@ -42,7 +41,8 @@ export function shareRecording(
 
         const record = {
 
-            id: Date.now(),
+            id:
+                Date.now(),
 
             cloudRecordingId:
                 Number(
@@ -53,17 +53,22 @@ export function shareRecording(
                 Number(ownerId),
 
             receiverEmail:
-                receiverEmail.trim(),
+                receiverEmail
+                    .trim()
+                    .toLowerCase(),
 
             sharedAt:
-                new Date().toLocaleString()
+                new Date()
 
         };
 
 
-        addSharedRecording(
-            record
-        );
+        // SAVE SHARE TO MONGODB
+
+        const savedRecord =
+            await addSharedRecording(
+                record
+            );
 
 
         res.json({
@@ -73,7 +78,8 @@ export function shareRecording(
             message:
                 "Recording shared successfully.",
 
-            record
+            record:
+                savedRecord
 
         });
 
@@ -81,7 +87,10 @@ export function shareRecording(
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "Share Recording Error:",
+            error
+        );
 
         res.status(500).json({
 
@@ -101,7 +110,7 @@ export function shareRecording(
 // GET SHARED RECORDINGS
 // ========================================
 
-export function getShared(
+export async function getShared(
     req,
     res
 ) {
@@ -113,7 +122,7 @@ export function getShared(
 
 
         const recordings =
-            getSharedRecordings(
+            await getSharedRecordings(
                 email
             );
 
@@ -126,7 +135,10 @@ export function getShared(
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "Get Shared Recordings Error:",
+            error
+        );
 
         res.status(500).json({
 

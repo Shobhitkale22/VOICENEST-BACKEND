@@ -31,7 +31,7 @@ export async function uploadAudio(req, res) {
 console.log(transcript);
 console.log("===============================");
 
-        res.status(200).json({
+        res.status(200).json({ // frontend recives this msg 
 
             success: true,
 
@@ -43,7 +43,7 @@ console.log("===============================");
 
     }
 
-    catch (error) {
+    catch (error) { // catch error if anything gets wrong 
 
         console.error(error);
 

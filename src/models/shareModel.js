@@ -1,19 +1,16 @@
-const sharedRecordings = [];
-
+import Share from "./Share.js";
 
 // ========================================
 // ADD SHARED RECORDING
 // ========================================
 
-export function addSharedRecording(
+export async function addSharedRecording(
     record
 ) {
 
-    sharedRecordings.push(
+    return await Share.create(
         record
     );
-
-    return record;
 
 }
 
@@ -22,15 +19,19 @@ export function addSharedRecording(
 // GET SHARED RECORDINGS
 // ========================================
 
-export function getSharedRecordings(
+export async function getSharedRecordings(
     email
 ) {
 
-    return sharedRecordings.filter(
+    return await Share.find({
 
-        (record) =>
-            record.receiverEmail === email
+        receiverEmail:
+            email.toLowerCase().trim()
 
-    );
+    }).sort({
+
+        createdAt: -1
+
+    });
 
 }

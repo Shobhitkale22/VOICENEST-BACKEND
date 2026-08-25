@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = "voicenest-secret-key";
+const JWT_SECRET = "voicenest-secret-key"; // this is 
 
 export function verifyToken(req, res, next) {
 

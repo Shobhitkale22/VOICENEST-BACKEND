@@ -1,103 +1,81 @@
-const cloudRecordings = [];
-
+import CloudRecording from "./CloudRecording.js";
 
 // ========================================
 // ADD CLOUD RECORDING
 // ========================================
 
-export function addCloudRecording(
+export async function addCloudRecording(
     recording
 ) {
 
-    cloudRecordings.push(
+    return await CloudRecording.create(
         recording
     );
 
-    return recording;
-
 }
-
 
 // ========================================
 // GET ALL
 // ========================================
 
-export function getAllCloudRecordings() {
+export async function getAllCloudRecordings() {
 
-    return cloudRecordings;
+    return await CloudRecording.find()
+        .sort({ createdAt: -1 });
 
 }
-
 
 // ========================================
 // GET USER RECORDINGS
 // ========================================
 
-export function getCloudRecordingsByUser(
+export async function getCloudRecordingsByUser(
     userId
 ) {
 
-    return cloudRecordings.filter(
+    return await CloudRecording.find({
 
-        (recording) =>
-            Number(recording.userId) ===
-            Number(userId)
+        userId: Number(userId)
 
-    );
+    }).sort({
+
+        createdAt: -1
+
+    });
 
 }
-
 
 // ========================================
 // GET ONE RECORDING
 // ========================================
 
-export function getCloudRecordingById(
+export async function getCloudRecordingById(
     id
 ) {
 
-    return cloudRecordings.find(
+    return await CloudRecording.findOne({
 
-        (recording) =>
-            Number(recording.id) ===
-            Number(id)
+        id: Number(id)
 
-    );
+    });
 
 }
-
 
 // ========================================
 // DELETE
 // ========================================
 
-export function deleteCloudRecording(
+export async function deleteCloudRecording(
     id
 ) {
 
-    const index =
-        cloudRecordings.findIndex(
+    const result =
+        await CloudRecording.deleteOne({
 
-            (recording) =>
-                Number(recording.id) ===
-                Number(id)
+            id: Number(id)
 
-        );
+        });
 
-
-    if (index === -1) {
-
-        return false;
-
-    }
-
-
-    cloudRecordings.splice(
-        index,
-        1
-    );
-
-
-    return true;
+    return result.deletedCount > 0;
 
 }

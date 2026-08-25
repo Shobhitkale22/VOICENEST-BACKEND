@@ -6,7 +6,6 @@ import {
 
 import path from "path";
 
-
 // ========================================
 // UPLOAD CLOUD RECORDING
 // ========================================
@@ -31,13 +30,11 @@ export async function uploadCloudRecording(
 
         }
 
-
         const recording = {
 
             // CLOUD ID
             id:
                 Date.now(),
-
 
             // ORIGINAL LOCAL ID
             localRecordingId:
@@ -45,49 +42,45 @@ export async function uploadCloudRecording(
                     req.body.localRecordingId
                 ),
 
-
             title:
                 req.body.title || "",
-
 
             transcript:
                 req.body.transcript || "",
 
-
             duration:
                 req.body.duration || "",
-
 
             userId:
                 Number(
                     req.body.userId
                 ),
 
-
             // ENCRYPTED FILE
             filename:
                 req.file.filename,
-
 
             // AES KEY
             encryptionKey:
                 req.body.encryptionKey,
 
-
             // AES IV
             iv:
                 req.body.iv,
 
-
+            // MongoDB Date
             uploadedAt:
-                new Date().toLocaleString()
+                new Date()
 
         };
 
 
-        addCloudRecording(
-            recording
-        );
+        // SAVE TO MONGODB
+
+        const savedRecording =
+            await addCloudRecording(
+                recording
+            );
 
 
         res.status(200).json({
@@ -97,7 +90,8 @@ export async function uploadCloudRecording(
             message:
                 "Recording uploaded successfully.",
 
-            recording
+            recording:
+                savedRecording
 
         });
 
@@ -105,7 +99,10 @@ export async function uploadCloudRecording(
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "Cloud Upload Error:",
+            error
+        );
 
         res.status(500).json({
 
@@ -125,7 +122,7 @@ export async function uploadCloudRecording(
 // GET USER CLOUD RECORDINGS
 // ========================================
 
-export function getUserCloudRecordings(
+export async function getUserCloudRecordings(
     req,
     res
 ) {
@@ -139,7 +136,7 @@ export function getUserCloudRecordings(
 
 
         const recordings =
-            getCloudRecordingsByUser(
+            await getCloudRecordingsByUser(
                 userId
             );
 
@@ -152,7 +149,10 @@ export function getUserCloudRecordings(
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "Get Cloud Recordings Error:",
+            error
+        );
 
         res.status(500).json({
 
@@ -170,7 +170,7 @@ export function getUserCloudRecordings(
 // GET SINGLE CLOUD RECORDING
 // ========================================
 
-export function getCloudRecording(
+export async function getCloudRecording(
     req,
     res
 ) {
@@ -184,7 +184,7 @@ export function getCloudRecording(
 
 
         const recording =
-            getCloudRecordingById(
+            await getCloudRecordingById(
                 id
             );
 
@@ -209,7 +209,10 @@ export function getCloudRecording(
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "Get Cloud Recording Error:",
+            error
+        );
 
         res.status(500).json({
 
@@ -227,7 +230,7 @@ export function getCloudRecording(
 // DOWNLOAD ENCRYPTED FILE
 // ========================================
 
-export function downloadCloudRecording(
+export async function downloadCloudRecording(
     req,
     res
 ) {
@@ -241,7 +244,7 @@ export function downloadCloudRecording(
 
 
         const recording =
-            getCloudRecordingById(
+            await getCloudRecordingById(
                 id
             );
 
@@ -273,7 +276,10 @@ export function downloadCloudRecording(
 
     catch (error) {
 
-        console.error(error);
+        console.error(
+            "Download Cloud Recording Error:",
+            error
+        );
 
         res.status(500).json({
 
